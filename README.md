@@ -4,15 +4,33 @@ Shell commands for listing, creating and deleting Linux user accounts. Run the e
 
 ## Commands
 
-| Command | Purpose |
-| --- | --- |
-| `./la-list-user.sh` | Show username, UID, home directory and shell for regular users (the UID range in `/etc/login.defs`). |
-| `./la-list-user.sh --all` | Include root and system accounts in the listing. |
-| `./la-list-logged-in-users.sh` | Show one row per active login session reported by `who`. |
-| `sudo ./la-list-sudo-users.sh` | Show which accounts have sudo access and which commands they may run. |
-| `sudo ./la-create-user.sh anna` | Create a local user with a home directory. |
-| `sudo ./la-create-sudo-user.sh anna` | Create a local user with a home directory, an SSH key and membership in the `sudo` group. |
-| `sudo ./la-delete-user.sh anna` | Delete a local account and choose whether to keep its home directory. |
+Show the username, UID, home directory and shell for each regular user.
+
+    ./la-list-user.sh
+
+Include root and system accounts in the listing.
+
+    ./la-list-user.sh --all
+
+Show one row per active login session reported by `who`.
+
+    ./la-list-logged-in-users.sh
+
+Show which accounts have sudo access and which commands they may run.
+
+    sudo ./la-list-sudo-users.sh
+
+Create a local user with a home directory.
+
+    sudo ./la-create-user.sh anna
+
+Create a user with a home directory, an SSH key and sudo group membership.
+
+    sudo ./la-create-sudo-user.sh anna
+
+Delete a local account and choose whether to keep its home directory.
+
+    sudo ./la-delete-user.sh anna
 
 ## Create a user
 
@@ -57,8 +75,14 @@ The installer copies the commands into `~/bin`, replaces installed copies with m
 
 ## Standard Linux commands
 
-| Command | Purpose |
-| --- | --- |
-| `getent passwd \| cut -d: -f1` | List account names, one per line, including system accounts. |
-| `who` | Show current login sessions. |
-| `w` | Show sessions with idle time and current activity. |
+List account names, one per line, including system accounts.
+
+    getent passwd | cut -d: -f1
+
+Show current login sessions.
+
+    who
+
+Show sessions with idle time and current activity.
+
+    w
