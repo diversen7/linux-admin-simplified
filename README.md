@@ -28,6 +28,10 @@ Create a user with a home directory, an SSH key and sudo group membership.
 
     sudo ./la-create-sudo-user.sh anna
 
+Grant an existing user passwordless sudo for all commands on this host.
+
+    sudo ./la-enable-passwordless-sudo.sh anna
+
 Delete a local account and choose whether to keep its home directory.
 
     sudo ./la-delete-user.sh anna
@@ -46,7 +50,11 @@ sudo ./la-create-sudo-user.sh anna "$(cat ~/.ssh/id_ed25519.pub)"
 
 You can also pass the full public key line in single quotes, including its optional comment. Omit the second argument to paste the key at the prompt.
 
-Check the displayed fingerprint before choosing a menu option. The script writes the key to the new user's `~/.ssh/authorized_keys`. Key login requires an SSH server that accepts the key and account. If the host's sudo policy requires a password, a user created with option **2** needs a password before they can use sudo.
+Check the displayed fingerprint before choosing a menu option. The script writes the key to the new user's `~/.ssh/authorized_keys`. Key login requires an SSH server that accepts the key and account. To allow sudo for this account without setting a password, run the passwordless sudo command above.
+
+### Passwordless sudo
+
+The command installs a user-specific rule on hosts that include `/etc/sudoers.d` in their sudoers policy. For `anna`, it creates `/etc/sudoers.d/anna` and aborts if that path already exists. The rule grants full administrative access, including to users outside the `sudo` group. To revoke this grant, delete the file as root. Remove it when retiring the account so a future user with the same name does not inherit it.
 
 ## Delete a user
 
