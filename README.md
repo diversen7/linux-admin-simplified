@@ -34,7 +34,7 @@ Delete a local account and choose whether to keep its home directory.
 
 ## Create a user
 
-Both creation commands offer the same menu. Choose **1** to set an account password, **2** to leave password login locked, or press **Enter** to cancel before creating the account. To set a password later, run `sudo passwd -- anna`.
+Both creation commands set `/bin/bash` as the new user's login shell. Choose **1** to set an account password, **2** to leave password login locked, or press **Enter** to cancel before creating the account. To set a password later, run `sudo passwd -- anna`.
 
 ### Supply an SSH key for a sudo user
 

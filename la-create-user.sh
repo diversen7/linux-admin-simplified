@@ -14,7 +14,7 @@ printf 'Vælg 1 eller 2, eller tryk Enter for at annullere: '
 IFS= read -r choice || exit 1
 
 case $choice in
-    1|2) useradd -m -- "$username" ;;
+    1|2) useradd -m -s /bin/bash -- "$username" ;;
     '') echo 'Annulleret.'; exit 0 ;;
     *) echo 'Ugyldigt valg. Annulleret.' >&2; exit 2 ;;
 esac

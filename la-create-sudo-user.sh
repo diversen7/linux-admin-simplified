@@ -55,7 +55,7 @@ case $choice in
     *) echo 'Ugyldigt valg. Annulleret.' >&2; exit 2 ;;
 esac
 
-useradd -m -d "$user_home" -- "$username"
+useradd -m -d "$user_home" -s /bin/bash -- "$username"
 trap 'echo "Opsætningen blev afbrudt. Kontoen $username er oprettet. Kontrollér den før næste forsøg." >&2' EXIT
 # Write as the account owner so home-directory paths are never followed as root.
 printf '%s\n' "$key" | runuser -u "$username" -- sh -ec '
