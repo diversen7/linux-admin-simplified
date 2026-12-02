@@ -66,7 +66,19 @@ Check the username shown by `la-delete-user.sh` before choosing. Both numbered o
 
 ## Install or update
 
-From an existing checkout, run `./setup/install.sh` as your regular user. To clone into `~/linux-admin-simplified` or update an installation there, use the same command for both:
+### System installation
+
+From the project directory, install the commands for all users:
+
+    sudo ./setup/install.sh
+
+This installs root-owned copies in `/usr/local/bin`. On hosts where sudo searches that directory, including standard Ubuntu installations, run the report directly:
+
+    sudo la-list-sudo-users.sh
+
+After updating the checkout, rerun the system installer to refresh these copies.
+
+To clone into `~/linux-admin-simplified` or update an installation there, use the same command for both:
 
 ```sh
 (
@@ -75,11 +87,13 @@ From an existing checkout, run `./setup/install.sh` as your regular user. To clo
         git -C "$repo" pull --ff-only
     else
         git clone https://github.com/diversen7/linux-admin-simplified.git "$repo"
-    fi && "$repo/setup/install.sh"
+    fi && sudo "$repo/setup/install.sh"
 )
 ```
 
-The installer copies the commands into `~/bin`, replaces installed copies with matching names, and adds `~/bin` to your login shell's PATH via its profile. Log in again or run `export PATH="$HOME/bin:$PATH"` in the current shell. Type `la-` and press Tab to complete a command name. For installed commands that require root, use the full path, for example `sudo "$HOME/bin/la-list-sudo-users.sh"`.
+### Personal installation
+
+Run `./setup/install.sh --user` as your regular user. The installer copies the commands into `~/bin`, replaces installed copies with matching names, and adds `~/bin` to your login shell's PATH via its profile. Log in again or run `export PATH="$HOME/bin:$PATH"` in the current shell. Type `la-` and press Tab to complete a command name. For installed commands that require root, use the full path, for example `sudo "$HOME/bin/la-list-sudo-users.sh"`.
 
 ## Standard Linux commands
 

@@ -1,8 +1,29 @@
 #!/bin/sh
 set -eu
 
-: "${HOME:?Set HOME to the target user's home directory}"
 project_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+mode=${1---system}
+if [ "$#" -gt 1 ]; then
+    echo "Usage: $0 [--system|--user]" >&2
+    exit 2
+fi
+case $mode in
+    --system|--user) ;;
+    *) echo "Usage: $0 [--system|--user]" >&2; exit 2 ;;
+esac
+if [ "$mode" = --system ]; then
+    if [ "$(id -u)" != 0 ]; then
+        echo 'Run the system installation with sudo.' >&2
+        exit 1
+    fi
+    bin_dir=/usr/local/bin
+    mkdir -p -- "$bin_dir"
+    install -o root -g root -m 755 -- "$project_dir"/la-*.sh "$bin_dir/"
+    printf 'Installed commands in %s.\n' "$bin_dir"
+    exit 0
+fi
+
+: "${HOME:?Set HOME to the target user's home directory}"
 bin_dir=$HOME/bin
 mkdir -p -- "$bin_dir"
 for script in "$project_dir"/*.sh; do
