@@ -95,6 +95,41 @@ To clone into `~/linux-admin-simplified` or update an installation there, use th
 
 Run `./setup/install.sh --user` as your regular user. The installer copies the commands into `~/bin`, replaces installed copies with matching names, and adds `~/bin` to your login shell's PATH via its profile. Log in again or run `export PATH="$HOME/bin:$PATH"` in the current shell. Type `la-` and press Tab to complete a command name. For installed commands that require root, use the full path, for example `sudo "$HOME/bin/la-list-sudo-users.sh"`.
 
+## Schedule system maintenance with cron
+
+On each Debian or Ubuntu server running systemd, make sure cron is running and both `flock` and `systemd-cat` are available. From the project directory, install the root-owned scripts and simulate an upgrade using the current package lists.
+
+    sudo ./setup/install.sh
+    sudo /usr/local/bin/la-system-maintenance.sh --check
+
+The check reports disk usage, checks package consistency and simulates `apt-get upgrade`. It does not refresh package lists, install or remove packages, or reboot the server.
+
+Open root's crontab.
+
+    sudo crontab -e
+
+Add this line to run maintenance daily at midnight in the server's local time. Choose a time when the server can safely restart.
+
+    0 0 * * * /usr/bin/systemd-cat -t system-maintenance /usr/local/bin/la-system-maintenance.sh --reboot
+
+The script refreshes package lists, runs `apt-get upgrade` and removes unused dependencies with `apt-get autoremove`. With `--reboot`, it requests a restart only if maintenance succeeds and `/run/reboot-required` exists. Omit `--reboot` to log the need for a restart and leave it to the administrator.
+
+### Read the maintenance log
+
+`systemd-cat` sends both output and errors to the system journal under the identifier `system-maintenance`. The journal handles log rotation automatically.
+
+Show the 50 most recent entries.
+
+    sudo journalctl -t system-maintenance -n 50
+
+Review the past seven days of maintenance activity.
+
+    sudo journalctl -t system-maintenance --since "7 days ago"
+
+Follow the log as the job runs. Press Ctrl+C to stop watching.
+
+    sudo journalctl -t system-maintenance -f
+
 ## Standard Linux commands
 
 List account names, one per line, including system accounts.
