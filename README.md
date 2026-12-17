@@ -1,22 +1,10 @@
 # Linux user administration and system maintenance
 
-These scripts manage Linux user accounts and automate package updates on Debian and Ubuntu. For scheduled updates, use the [system installation](#system-installation) and then [set up the cron job](#schedule-system-maintenance-with-cron).
+These scripts manage Linux user accounts and automate package updates on Debian and Ubuntu. For scheduled updates, [install the scripts](#install-or-update) and then [set up the cron job](#schedule-system-maintenance-with-cron).
 
 ## Install or update
 
-### System installation
-
-From the project directory, install the commands for all users:
-
-    sudo ./setup/install.sh
-
-This installs root-owned copies in `/usr/local/bin`. On hosts where sudo searches that directory, including standard Ubuntu installations, run the report directly:
-
-    sudo la-list-sudo-users.sh
-
-After updating the checkout, rerun the system installer to refresh these copies.
-
-To clone into `~/linux-admin-simplified` or update an installation there, use the same command for both:
+Run this command to clone or update the project in `~/linux-admin-simplified` and install root-owned copies of the scripts in `/usr/local/bin`.
 
 ```sh
 (
@@ -29,13 +17,10 @@ To clone into `~/linux-admin-simplified` or update an installation there, use th
 )
 ```
 
-### Personal installation
-
-Run `./setup/install.sh --user` as your regular user. The installer copies the commands into `~/bin`, replaces installed copies with matching names, and adds `~/bin` to your login shell's PATH via its profile. Log in again or run `export PATH="$HOME/bin:$PATH"` in the current shell. Type `la-` and press Tab to complete a command name. For installed commands that require root, use the full path, for example `sudo "$HOME/bin/la-list-sudo-users.sh"`.
-
 ## Schedule system maintenance with cron
 
-On each Debian or Ubuntu server running systemd, make sure cron is running and both `flock` and `systemd-cat` are available. After the [system installation](#system-installation), simulate an upgrade using the current package lists.
+On each Debian or Ubuntu server running systemd, make sure cron is running and both `flock` and `systemd-cat` are available. After [installation](#install-or-update), simulate an upgrade using the current package lists.
+
     sudo /usr/local/bin/la-system-maintenance.sh --check
 
 The check reports disk usage, checks package consistency and simulates `apt-get upgrade`. It does not refresh package lists, install or remove packages, or reboot the server.
