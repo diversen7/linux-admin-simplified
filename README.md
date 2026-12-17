@@ -83,6 +83,16 @@ Grant an existing user passwordless sudo for all commands on this host.
 
     sudo ./la-enable-passwordless-sudo.sh anna
 
+Enable SSH public key authentication and disable root login, password authentication and keyboard-interactive authentication.
+
+    sudo ./la-configure-ssh.sh
+
+The command creates `/etc/ssh/sshd_config.d/00-local.conf` and leaves SSH running without reloading it. If the path already exists, including a broken symlink, the command warns and exits with status 1 without changing it.
+
+Before creating the file, verify that a non-root sudo user can sign in with an SSH key. Check that `/etc/ssh/sshd_config` includes `/etc/ssh/sshd_config.d/*.conf` before any conflicting settings. Keep your session open while you validate and reload SSH, then test a new login.
+
+    sudo sshd -t && sudo systemctl reload ssh
+
 Delete a local account and choose whether to keep its home directory.
 
     sudo ./la-delete-user.sh anna
